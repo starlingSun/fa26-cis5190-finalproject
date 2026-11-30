@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-model.pt
-results.csv
-validation_errors.csv
-*.png
-url_train.csv
-scraped_urls.csv

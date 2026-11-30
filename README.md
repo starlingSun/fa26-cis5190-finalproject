@@ -5,6 +5,11 @@ features and regularization parameters.
 
 ## Setup
 Put `url_train.csv` in the project folder.
+numpy
+pandas
+scikit-learn
+scipy
+torch
 
 ```bash
 pip install -r requirements.txt

@@ -1,3 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+model.pt
+results.csv
+validation_errors.csv
+*.png
+url_train.csv
+scraped_urls.csv
 
+# local data and generated files
+data/
+__pycache__/
+*.pyc
 .DS_Store
-**/.DS_Store
+.venv/
+model.pt
+results.csv
+validation_errors.csv
