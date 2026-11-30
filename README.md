@@ -1,59 +1,80 @@
-## 519Final_p
-We extended our original logistic regression model by collecting more
-news URLs and experimenting with different word and character n-gram
-features and regularization parameters.
+# CIS519_fp(News source classification)
 
 ## Setup
-Put `url_train.csv` in the project folder.
-numpy
-pandas
-scikit-learn
-scipy
-torch
 
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Data
-We collected additional URLs from Fox News and NBC News.
+
+We used the original 4,800 URLs and collected 16 additional
+links (8 Fox News and 8 NBC). After removing duplicates,
+we had 4,686 examples.
+
+links and their sources are in `extra_links.csv`.
+
+To collect data:
 
 ```bash
-python scrape.py --per-source 150 --pause 3 --output scraped_urls.csv
-python build_dataset.py
+python scrape.py --days 60 --max-per-source 2000 --out scraped_links.csv
 ```
 
 Check the websites' scraping policies before collecting data.
 
-We removed duplicate headlines and headlines with conflicting labels.
-The original data was split into 80% training and 20% validation.
-The newly collected data was only added to the training set so that
-we could keep the same validation set for comparison.
-
-The processed data is saved in `hf_dataset/`:
-
-- `train.csv`
-- `validation.csv`
-- `collection_report.json`
-
-Labels: 0 = Fox News, 1 = NBC News.
-
 ## Training
+
 ```bash
-python -m unittest test_preprocess.py
-python train.py --train hf_dataset/train.csv --valid hf_dataset/validation.csv
+python train.py
 ```
 
-We tested three feature settings and four values of C.
-After selecting the best setting based on validation performance,
-we retrained the model on all labeled data and saved it as `model.pt`.
+To include newly scraped links:
 
-## Hugging Face
-Upload `hf_dataset/train.csv` and `hf_dataset/validation.csv` to the dataset repository
+```bash
+python train.py --extra extra_links.csv scraped_links.csv
+```
 
-## For leaderboard
+We used a stratified train/validation/test split with seed 42.
+The additional data was only added to the training set.
+
+We experimented with word and character n-grams, NB weighting,
+logistic regression and headline style features.
+
+The final model was retrained on all labeled data.
+
+- `model.pt`: final model
+- `evaluated_model.pt`: model used for internal test evaluation
+- `metrics.json`: evaluation results
+
+## Testing
+
+```bash
+python verify.py
+python verify.py --weights model.pt
+python verify.py --weights model.pt --demo
+python plot_results.py
+```
+
+`verify.py` is for local testing. The official evaluator
+and baseline still need to be run.
+
+## Hugging Face Dataset
+
+- `dataset.csv`
+- with training, validation, and holdout test data
+- link: https://huggingface.co/datasets/StarlingCIS/CIS519-news-group202101
+
+## Leaderboard
+
 - `model.py`
 - `preprocess.py`
 - `model.pt`
 
-`eval_project_b.py` for final testing
+Use the assigned group ID and alias.
+
+## Gradescope
+
+- GitHub repository or ZIP
+- 5-page report
+- Hugging Face dataset link
+- Video (10 minutes max, all three members present)

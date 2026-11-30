@@ -1,0 +1,205 @@
+{
+  "dataset": {
+    "raw": 14800,
+    "invalid_or_empty": 0,
+    "conflicting_rows": 0,
+    "duplicate_rows": 130,
+    "clean": 14670,
+    "class_counts": {
+      "0": 7355,
+      "1": 7315
+    }
+  },
+  "split": {
+    "train": 12802,
+    "validation": 934,
+    "test": 934
+  },
+  "configs": [
+    [
+      0.1,
+      false
+    ],
+    [
+      1,
+      false
+    ],
+    [
+      1,
+      false
+    ]
+  ],
+  "blend": [
+    0.19370433251125319,
+    0.0,
+    0.5045806224643788,
+    0.14724121118975522
+  ],
+  "threshold": -0.15,
+  "results": [
+    {
+      "model": "Majority class",
+      "validation": 0.5042826552462527,
+      "test": 0.5042826552462527
+    },
+    {
+      "model": "Local neural baseline",
+      "validation": 0.7548179626464844,
+      "test": 0.7473233342170715
+    },
+    {
+      "model": "Word n-grams",
+      "validation": 0.797644539614561,
+      "test": 0.816916488222698
+    },
+    {
+      "model": "Character n-grams",
+      "validation": 0.8019271948608137,
+      "test": 0.8147751605995718
+    },
+    {
+      "model": "Within-word character n-grams",
+      "validation": 0.816916488222698,
+      "test": 0.80406852248394
+    },
+    {
+      "model": "Style only",
+      "validation": 0.7698072805139187,
+      "test": 0.7773019271948608
+    },
+    {
+      "model": "Selected blend",
+      "validation": 0.8436830835117773,
+      "test": 0.841541755888651
+    }
+  ],
+  "confusion_matrix": [
+    [
+      369,
+      102
+    ],
+    [
+      46,
+      417
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.8891566265060241,
+      "recall": 0.7834394904458599,
+      "f1-score": 0.8329571106094809,
+      "support": 471.0
+    },
+    "1": {
+      "precision": 0.8034682080924855,
+      "recall": 0.9006479481641468,
+      "f1-score": 0.8492871690427699,
+      "support": 463.0
+    },
+    "accuracy": 0.841541755888651,
+    "macro avg": {
+      "precision": 0.8463124172992549,
+      "recall": 0.8420437193050034,
+      "f1-score": 0.8411221398261254,
+      "support": 934.0
+    },
+    "weighted avg": {
+      "precision": 0.8466793912539166,
+      "recall": 0.841541755888651,
+      "f1-score": 0.8410522038157044,
+      "support": 934.0
+    }
+  },
+  "grid": [
+    {
+      "view": 0,
+      "C": 0.05,
+      "nb": true,
+      "validation": 0.7955032119914347
+    },
+    {
+      "view": 0,
+      "C": 0.2,
+      "nb": true,
+      "validation": 0.7805139186295503
+    },
+    {
+      "view": 0,
+      "C": 1,
+      "nb": true,
+      "validation": 0.771948608137045
+    },
+    {
+      "view": 0,
+      "C": 4,
+      "nb": true,
+      "validation": 0.7740899357601713
+    },
+    {
+      "view": 0,
+      "C": 0.1,
+      "nb": false,
+      "validation": 0.797644539614561
+    },
+    {
+      "view": 0,
+      "C": 1,
+      "nb": false,
+      "validation": 0.7965738758029979
+    },
+    {
+      "view": 0,
+      "C": 4,
+      "nb": false,
+      "validation": 0.797644539614561
+    },
+    {
+      "view": 1,
+      "C": 0.1,
+      "nb": false,
+      "validation": 0.7922912205567452
+    },
+    {
+      "view": 1,
+      "C": 1,
+      "nb": false,
+      "validation": 0.8019271948608137
+    },
+    {
+      "view": 1,
+      "C": 4,
+      "nb": false,
+      "validation": 0.7987152034261242
+    },
+    {
+      "view": 1,
+      "C": 16,
+      "nb": false,
+      "validation": 0.7901498929336188
+    },
+    {
+      "view": 2,
+      "C": 0.1,
+      "nb": false,
+      "validation": 0.7987152034261242
+    },
+    {
+      "view": 2,
+      "C": 1,
+      "nb": false,
+      "validation": 0.816916488222698
+    },
+    {
+      "view": 2,
+      "C": 4,
+      "nb": false,
+      "validation": 0.8137044967880086
+    },
+    {
+      "view": 2,
+      "C": 16,
+      "nb": false,
+      "validation": 0.8019271948608137
+    }
+  ]
+}
