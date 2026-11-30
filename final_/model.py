@@ -1,16 +1,17 @@
 import numpy as np
 import torch
-from sklearn.feature_extraction.text import HashingVectorizer
 from scipy.sparse import hstack
+from sklearn.feature_extraction.text import HashingVectorizer
 
 
 FEATURES = 2 ** 16
+CHAR_RANGES = [(3, 5), (3, 6), (2, 5)]
 
 
-def vectorize(texts):
+def vectorize(texts, mode=0):
     texts = [str(text) for text in texts]
 
-    # use word and character ngrams
+    # extract fixed word and character features
     word_vectorizer = HashingVectorizer(
         n_features=FEATURES,
         ngram_range=(1, 2),
@@ -21,7 +22,7 @@ def vectorize(texts):
     char_vectorizer = HashingVectorizer(
         analyzer='char',
         n_features=FEATURES,
-        ngram_range=(3, 5),
+        ngram_range=CHAR_RANGES[int(mode)],
         alternate_sign=False,
         norm='l2',
     )
@@ -34,10 +35,11 @@ class Model(torch.nn.Module):
     def __init__(self):
         super().__init__()
         self.linear = torch.nn.Linear(FEATURES * 2, 1)
+        self.register_buffer('feature_mode', torch.tensor(0, dtype=torch.long))
 
     def predict(self, batch):
-        # apply the same features used in training
-        X = vectorize(batch)
+        # apply the feature settings saved with model weights
+        X = vectorize(batch, int(self.feature_mode.item()))
         weight = self.linear.weight.detach().cpu().numpy().reshape(-1)
         bias = self.linear.bias.detach().cpu().numpy().item()
         scores = np.asarray(X @ weight).reshape(-1) + bias
