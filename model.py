@@ -40,7 +40,7 @@ def style_features(texts):
     return np.asarray(rows, dtype=np.float64).reshape(-1, STYLE_DIM)
 
 
-class Model(torch.nn.Module):
+class LinearModel(torch.nn.Module):
     def __init__(self):
         super().__init__()
         self.register_buffer('coef', torch.zeros(3, DIM))
@@ -50,23 +50,56 @@ class Model(torch.nn.Module):
         self.register_buffer('threshold', torch.zeros(()))
         self.vectorizers = transforms()
 
-    def decision_function(self, batch):
-        texts = [str(x) for x in batch]
-        if not texts:
-            return np.empty(0)
-        coef = self.coef.detach().cpu().numpy()
-        bias = self.intercept.detach().cpu().numpy()
-        parts = [v.transform(texts).dot(coef[i]) + bias[i]
-                 for i, v in enumerate(self.vectorizers)]
-        parts.append(style_features(texts).dot(self.style_coef.detach().cpu().numpy()) + bias[3])
-        return np.column_stack(parts).dot(self.blend.detach().cpu().numpy()) - float(self.threshold)
-
     def predict(self, batch):
-        return ['NBC' if v >= 0 else 'Fox News' for v in self.decision_function(batch)]
+        return ['NBC' if v >= 0 else 'FoxNews' for v in self.decision_function(batch)]
 
     def forward(self, batch):
         scores = torch.as_tensor(self.decision_function(batch), dtype=torch.float32)
         return torch.stack((-scores, scores), dim=1)
+
+
+class Model(LinearModel):
+    def __init__(self):
+        super().__init__()
+        self.register_buffer('tree_values', torch.zeros(250, 13, dtype=torch.float64))
+        self.register_buffer('tree_thresholds', torch.zeros(250, 13, dtype=torch.float64))
+        self.register_buffer('tree_features', torch.zeros(250, 13, dtype=torch.long))
+        self.register_buffer('tree_left', torch.zeros(250, 13, dtype=torch.long))
+        self.register_buffer('tree_right', torch.zeros(250, 13, dtype=torch.long))
+        self.register_buffer('tree_leaf', torch.ones(250, 13, dtype=torch.bool))
+        self.register_buffer('tree_missing_left', torch.zeros(250, 13, dtype=torch.bool))
+        self.register_buffer('tree_base', torch.zeros((), dtype=torch.float64))
+        self.register_buffer('calibration', torch.zeros(4, dtype=torch.float64))
+
+    def decision_function(self, batch):
+        texts = [str(x) for x in batch]
+        if not texts:
+            return np.empty(0)
+        style = style_features(texts)
+        lexical = [v.transform(texts).dot(self.coef[i].detach().cpu().numpy())
+                   + float(self.intercept[i]) for i,v in enumerate(self.vectorizers)]
+        lexical.append(style.dot(self.style_coef.detach().cpu().numpy())
+                       + float(self.intercept[3]))
+        component_scores = np.column_stack(lexical)
+        base = component_scores.dot(self.blend.detach().cpu().numpy()) - float(self.threshold)
+        x = np.column_stack([style, component_scores])
+        raw = np.full(len(texts), float(self.tree_base))
+        arrays = [getattr(self, name).detach().cpu().numpy() for name in
+                  ('tree_values','tree_thresholds','tree_features','tree_left',
+                   'tree_right','tree_leaf','tree_missing_left')]
+        values, thresholds, features, left, right, leaf, missing = arrays
+        rows = np.arange(len(texts))
+        for t in range(len(values)):
+            node = np.zeros(len(texts), dtype=np.int64)
+            active = ~leaf[t, node]
+            while active.any():
+                ix = rows[active]; n = node[active]; v = x[ix, features[t,n]]
+                go_left = np.where(np.isnan(v), missing[t,n], v <= thresholds[t,n])
+                node[ix] = np.where(go_left, left[t,n], right[t,n])
+                active = ~leaf[t,node]
+            raw += values[t,node]
+        alpha, base_scale, style_scale, offset = self.calibration.detach().cpu().numpy()
+        return (1-alpha)*base/base_scale + alpha*raw/style_scale - offset
 
 
 def get_model():

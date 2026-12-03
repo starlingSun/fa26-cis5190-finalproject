@@ -1,0 +1,31 @@
+{
+  "source_folder": "https://drive.google.com/drive/folders/1CrpTTqGcI4T7lcrDCsgp_vbw4LAKmNJB",
+  "protocol": "Official architecture, preprocessing, optimizer, and five-epoch defaults; refit on identical project splits. No early stopping or test-based tuning.",
+  "provided_checkpoint_used": false,
+  "split": {
+    "train": 12802,
+    "validation": 934,
+    "test": 934
+  },
+  "label_mapping": {
+    "FoxNews": 0,
+    "NBC": 1
+  },
+  "official_baseline": {
+    "validation_accuracy": 0.7612419700214133,
+    "holdout_accuracy": 0.7837259100642399,
+    "total_infer_seconds": 0.007972705643624067,
+    "avg_infer_ms": 0.008536087412873735
+  },
+  "current_model": {
+    "holdout_accuracy": 0.8533190578158458,
+    "total_infer_seconds": 0.1484437081962824,
+    "avg_infer_ms": 0.15893330642000256
+  },
+  "caveat": "Internal comparison, not the official hidden-test baseline score. The current model was developed using this reused historical holdout.",
+  "official_source_hashes": {
+    "model.py": "6353464fae68e3e62f13a24a62ea73a9362e060d169e69a750ff3d57a7cb9e12",
+    "preprocess.py": "1d9660baa7313cac21f44af257de7d01e82ed955d4dd110183f8829cba2ce9b1",
+    "train_baseline.py": "156861e23c8485fe9c8a48eb16c93aaa0e591f26af691869282ca44e9e95f202"
+  }
+}

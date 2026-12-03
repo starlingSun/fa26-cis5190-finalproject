@@ -10,10 +10,4 @@ scraped_urls.csv
 
 # local data and generated files
 data/
-__pycache__/
-*.pyc
 .DS_Store
-.venv/
-model.pt
-results.csv
-validation_errors.csv
