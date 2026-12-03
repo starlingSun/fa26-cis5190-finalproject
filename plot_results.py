@@ -14,40 +14,17 @@ RESULTS.mkdir(parents=True, exist_ok=True)
 m = json.loads((RESULTS / 'metrics.json').read_text())
 d = m['results']
 
-labels = [
-    'Majority',
-    'Local MLP',
-    'Word',
-    'Char',
-    'Char within',
-    'Style',
-    'Blend'
-]
-
-
-# Plot validation and holdout accuracy
-fig, ax = plt.subplots(figsize=(9, 4.5))
-
-ax.plot(
-    labels,
-    [100 * r['validation'] for r in d],
-    marker='o',
-    label='Validation'
-)
-
-ax.plot(
-    labels,
-    [100 * r['test'] for r in d],
-    marker='s',
-    label='Internal holdout'
-)
-
+fig, ax = plt.subplots(figsize=(8, 4.5))
+labels = [r['model'] for r in d]
+for key, label, marker in [('validation', 'Validation', 'o'),
+                           ('test', 'Internal holdout', 's')]:
+    values = [100 * r[key] for r in d]
+    ax.plot(labels, values, marker=marker, label=label)
 ax.set_ylabel('Accuracy (%)')
-ax.set_ylim(45, 90)
-ax.set_title('News source classification: model comparison')
+ax.set_ylim(65, 95)
+ax.set_title('Official baseline vs. current model (same data splits)')
+ax.grid(axis='y', alpha=.25)
 ax.legend()
-ax.grid(axis='y', alpha=0.25)
-
 fig.tight_layout()
 fig.savefig(RESULTS / 'model_comparison.png', dpi=180)
 plt.close(fig)

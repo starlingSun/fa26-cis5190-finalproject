@@ -1,0 +1,32 @@
+{
+  "linear_blend": [
+    0.19370433251125319,
+    0.0,
+    0.5045806224643788,
+    0.14724121118975522
+  ],
+  "linear_threshold": -0.15,
+  "alpha": 0.7,
+  "base_scale": 0.9270661970480659,
+  "style_scale": 3.2928599106500793,
+  "offset": 0,
+  "tree": {
+    "max_iter": 250,
+    "max_leaf_nodes": 3,
+    "l2_regularization": 10,
+    "learning_rate": 0.05,
+    "random_state": 42,
+    "early_stopping": false
+  },
+  "note": "Frozen configuration of confirmed leaderboard 85.4125% submission.",
+  "crossfit": {
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 2026
+  },
+  "linear_Cs": [
+    0.1,
+    1,
+    1
+  ]
+}
